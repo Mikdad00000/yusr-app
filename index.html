@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yusr (يُسْر) · Quran memorisation app for Android</title>
+  <meta name="description" content="Recite from memory and Yusr marks each word right or wrong as you go. An Android app for hifz with Madani and IndoPak mushaf pages, seven reciters, a test mode and progress tracking.">
+  <meta name="theme-color" content="#F6F2E8">
+  <link rel="canonical" href="https://mikdad00000.github.io/yusr-app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yusr">
+  <meta property="og:url" content="https://mikdad00000.github.io/yusr-app/">
+  <meta property="og:title" content="Yusr · Quran memorisation app for Android">
+  <meta property="og:description" content="Recite from memory and Yusr marks each word right or wrong as you go.">
+  <meta property="og:image" content="https://mikdad00000.github.io/yusr-app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Yusr app icon, a mihrab arch with a star above an open mushaf, beside the words: Recite from memory. Yusr follows every word.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yusr · Quran memorisation app for Android">
+  <meta name="twitter:description" content="Recite from memory and Yusr marks each word right or wrong as you go.">
+  <meta name="twitter:image" content="https://mikdad00000.github.io/yusr-app/og.png">
+
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;700&amp;family=Scheherazade+New:wght@400;700&amp;family=Tajawal:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Shape of every mihrab frame: straight sides rising to a pointed arch, as in the logo. -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <clipPath id="arch" clipPathUnits="objectBoundingBox">
+      <path d="M0 1 L0 .2222 C0 .1035 .29 .0632 .5 0 C.71 .0632 1 .1035 1 .2222 L1 1 Z"/>
+    </clipPath>
+  </svg>
+
+  <header class="masthead wrap">
+    <a class="brand" href="#main" aria-label="Yusr, back to top">
+      <img class="brand-icon" src="assets/logo.svg" width="44" height="44" alt="" fetchpriority="high">
+      <span class="brand-name">Yusr</span>
+      <span class="brand-ar" lang="ar" dir="rtl">يُسْر</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Recite from memory. <em>Yusr follows every word.</em></h1>
+        <p class="lead">An Android app for hifz. Recite a surah and Yusr listens through your phone's microphone. Words you get right turn blue. Wrong or skipped words turn red, so you know which ones to revise.</p>
+        <div class="cta">
+          <a class="btn-download" href="https://github.com/Mikdad00000/yusr-app/releases/latest/download/yusr.apk">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="btn-text">
+              <span class="btn-label">Download for Android</span>
+              <span class="btn-meta">Android 7.0+ · 40 MB</span>
+            </span>
+          </a>
+          <a class="text-link" href="#install">How to install</a>
+        </div>
+      </div>
+
+      <figure class="demo" aria-label="Demo of Al-Fatiha 1:2-4 being checked word by word. Recited words turn blue and one mistake turns red.">
+        <div class="page">
+          <p class="banner" lang="ar" dir="rtl">سورة الْفَاتِحَةِ</p>
+          <p class="ayat" lang="ar" dir="rtl" data-demo><span class="w" data-w data-state="ok">ٱلۡحَمۡدُ</span> <span class="w" data-w data-state="ok">لِلَّهِ</span> <span class="w" data-w data-state="ok">رَبِّ</span> <span class="w" data-w data-state="ok">ٱلۡعَٰلَمِينَ</span> <span class="ayah-no" aria-hidden="true">﴿٢﴾</span> <span class="w" data-w data-state="ok">ٱلرَّحۡمَٰنِ</span> <span class="w" data-w data-state="wrong" data-mistake="">ٱلرَّحِيمِ</span> <span class="ayah-no" aria-hidden="true">﴿٣﴾</span> <span class="w" data-w data-state="ok">مَٰلِكِ</span> <span class="w" data-w data-state="ok">يَوۡمِ</span> <span class="w" data-w data-state="ok">ٱلدِّينِ</span> <span class="ayah-no" aria-hidden="true">﴿٤﴾</span></p>
+          <p class="listening"><span class="pulse" aria-hidden="true"></span>Listening…</p>
+        </div>
+        <figcaption>
+          <span class="demo-ref">Al-Fatiha 1:2-4</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="recite wrap" id="features" aria-labelledby="recite-title">
+      <div class="recite-shot">
+        <div class="mihrab mihrab-lg">
+          <div class="arch">
+            <img class="screen" src="assets/screens/recite.png" width="720" height="1640" loading="lazy" alt="Screenshot of Yusr's Recite screen.">
+          </div>
+        </div>
+      </div>
+      <div class="recite-copy">
+        <p class="eyebrow"><span lang="ar" dir="rtl">تسميع</span> · Recite</p>
+        <h2 id="recite-title">Recite, and Yusr checks each word</h2>
+        <p class="lead">Open a surah and tap <strong>Start reciting</strong>. Words turn blue one to three seconds after you say them. When you stop, Yusr checks the whole recording again and gives you the final result.</p>
+        <ul class="points">
+          <li><strong>Mistakes in red.</strong> A wrong or skipped word turns red. A near miss gets a gold underline.</li>
+          <li><strong>Harakat slips.</strong> Turn this on in settings and Yusr also flags a wrong fatha, damma, kasra, shadda or tanwin. It catches these only when the recogniser hears them clearly, so it misses some.</li>
+          <li><strong>Hifz mode.</strong> The page starts blank and each word appears as you say it. Stuck? Peek at one word or reveal the whole verse. Yusr remembers what you revealed for next time.</li>
+          <li><strong>Auto-pause.</strong> Yusr waits for you to fix a mistake before it moves on. Each mistake can buzz the phone or play a short sound.</li>
+          <li><strong>Review afterwards.</strong> Each session ends with your accuracy and a list of every word. Tap a red word to see what you said next to the correct word. Yusr saves your mistakes by surah and ayah and can show them in the reader.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="more wrap" aria-labelledby="more-title">
+      <div class="section-head">
+        <h2 id="more-title">The rest of the app</h2>
+      </div>
+
+      <div class="arcade" role="region" aria-label="More features" tabindex="0">
+        <article class="feature">
+          <div class="mihrab">
+            <div class="arch">
+              <img class="screen" src="assets/screens/mushaf.png" width="720" height="1640" loading="lazy" alt="Screenshot of a mushaf page in Yusr.">
+            </div>
+          </div>
+          <p class="eyebrow"><span lang="ar" dir="rtl">المصحف</span> · Mushaf</p>
+          <h3>Madani and IndoPak pages</h3>
+          <p>Both 15-line layouts, 604 and 610 pages, set in the King Fahd Complex fonts with each line justified as in a printed mushaf. Switching layout keeps your place. Jump to a page number, or tap an ayah to open it in the reader.</p>
+        </article>
+
+        <article class="feature">
+          <div class="mihrab">
+            <div class="arch">
+              <img class="screen" src="assets/screens/home.png" width="720" height="1640" loading="lazy" alt="Screenshot of Yusr's Quran tab.">
+            </div>
+          </div>
+          <p class="eyebrow"><span lang="ar" dir="rtl">قراءة</span> · Read</p>
+          <h3>Verse-by-verse reader</h3>
+          <p>Recently Read takes you back to where you stopped. Browse by surah, juz or hizb and bookmark any surah or ayah. Under each ayah you can show an English or Bengali translation, a transliteration, or tajweed colours.</p>
+        </article>
+
+        <article class="feature">
+          <div class="mihrab">
+            <div class="arch">
+              <img class="screen" src="assets/screens/listen.png" width="720" height="1640" loading="lazy" alt="Screenshot of Yusr's Listen screen.">
+            </div>
+          </div>
+          <p class="eyebrow"><span lang="ar" dir="rtl">استماع</span> · Listen</p>
+          <h3>Listen and repeat</h3>
+          <p>Seven reciters, including Mishary Alafasy and Al-Husary. Set the speed anywhere from 0.5× to 1.75×. Repeat each ayah 1, 2, 3 or 5 times or without end, or loop a range of ayahs. The ayah being recited is highlighted. Download a surah and it plays offline.</p>
+        </article>
+
+        <article class="feature">
+          <div class="mihrab">
+            <div class="arch">
+              <img class="screen" src="assets/screens/progress.png" width="720" height="1640" loading="lazy" alt="Screenshot of Yusr's Progress screen.">
+            </div>
+          </div>
+          <p class="eyebrow">Progress</p>
+          <h3>Streaks and goals</h3>
+          <p>A daily streak and this week's days on one card. Set a daily goal in ayahs or minutes, mark the surahs and juz you've memorised, and turn on a daily reminder if you want one.</p>
+        </article>
+      </div>
+
+      <div class="duo">
+        <article class="card">
+          <h3>Test yourself</h3>
+          <p>Pick the whole Quran, one juz or one surah. Yusr shows a random verse and you recite the next one from memory. Then it shows your score for that verse.</p>
+        </article>
+        <article class="card">
+          <h3>Find any ayah</h3>
+          <p>Type a surah name, a reference like <span class="nowrap">2:255</span>, a page like <span class="nowrap">pg 62</span>, or Arabic words. Or tap the mic and recite a few words, and Yusr finds the ayah.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="install wrap" id="install" aria-labelledby="install-title">
+      <div class="install-panel">
+        <div class="section-head">
+          <h2 id="install-title">Install on Android</h2>
+          <p class="lead">Yusr isn't on the Play Store. You download the APK file from this page and install it yourself.</p>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <h3>Download the APK</h3>
+            <p>Tap <strong>Download for Android</strong>. The file is 40 MB.</p>
+          </li>
+          <li>
+            <h3>Allow the install</h3>
+            <p>Open the downloaded file. When Android asks, allow <strong>Install unknown apps</strong> for your browser, then go back.</p>
+          </li>
+          <li>
+            <h3>Install and open Yusr</h3>
+            <p>Tap <strong>Install</strong> and open Yusr. Allow the microphone when it asks, or it can't hear you recite.</p>
+          </li>
+        </ol>
+
+        <div class="install-cta">
+          <a class="btn-download" href="https://github.com/Mikdad00000/yusr-app/releases/latest/download/yusr.apk">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="btn-text">
+              <span class="btn-label">Download for Android</span>
+              <span class="btn-meta">Android 7.0+ · 40 MB</span>
+            </span>
+          </a>
+          <div class="notes">
+            <p>Android will probably warn you that the app isn't from the Play Store. It says this for every app installed from a file.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>Does it need internet?</summary>
+          <p>For some things. The Quran text, both mushaf layouts, your bookmarks and your progress live on your phone. Listening streams from everyayah.com unless you've downloaded the surah. Translations download the first time you open one. Recitation checking, test mode and search are different. They send your recording or your query to a Yusr server, and this version of the app connects to one on a private network. If you were given a server address, enter it in Settings under Server URL. Without one, those three features won't work.</p>
+        </details>
+        <details>
+          <summary>Why does Android warn me during install?</summary>
+          <p>Android warns about every app that doesn't come from the Play Store, and asks you to let your browser install apps. Yusr is only available as a download from this page.</p>
+        </details>
+        <details>
+          <summary>Which phones does it run on?</summary>
+          <p>Android 7.0 or newer. Yusr asks for the microphone so it can hear you recite, and for notifications if you turn on the daily reminder.</p>
+        </details>
+        <details>
+          <summary>Which reciters can I listen to?</summary>
+          <p>Mishary Alafasy, Mahmoud Khalil Al-Husary, Abdul Basit (Murattal), Muhammad Siddiq Al-Minshawi (Murattal), Abdurrahman As-Sudais, Saud Ash-Shuraym and Saad Al-Ghamdi.</p>
+        </details>
+        <details>
+          <summary>Is there an iPhone version?</summary>
+          <p>No. Yusr runs on Android only.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap">
+      <figure class="verse">
+        <blockquote>
+          <p class="verse-ar" lang="ar" dir="rtl">وَلَقَدۡ يَسَّرۡنَا ٱلۡقُرۡءَانَ لِلذِّكۡرِ فَهَلۡ مِن مُّدَّكِرࣲ</p>
+          <p class="verse-en">"And We have certainly made the Qur'an easy for remembrance, so is there any who will remember?"</p>
+        </blockquote>
+        <figcaption>Surah Al-Qamar 54:17 <small>Translation: Sahih International</small></figcaption>
+      </figure>
+      <p class="name-note">The app is named after this verse. <span lang="ar" dir="rtl">يُسْر</span>, <em>yusr</em>, means ease, and it comes from the same root as <span lang="ar" dir="rtl">يَسَّرۡنَا</span>, "We have made easy".</p>
+      <div class="foot">
+        <span class="foot-brand"><img src="assets/logo.svg" width="28" height="28" alt="" loading="lazy"> Yusr</span>
+        <a href="#main">Back to top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
